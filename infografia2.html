@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Infografía Física - Galileo y Newton</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --naranja: #e8720c;
+  --azul: #0a2540;
+  --azul-medio: #1a3a5c;
+  --crema: #fdf8f2;
+  --gris: #f0ece4;
+  --texto: #1a1a1a;
+  --sombra: 0 8px 40px rgba(10,37,64,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: #e8e0d4;
+  background-image: radial-gradient(circle at 20% 20%, #d4c9b8 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, #c8bfb0 0%, transparent 50%);
+  min-height: 100vh;
+  padding: 30px 20px 60px;
+  color: var(--texto);
+}
+
+.infografia-container {
+  max-width: 1050px;
+  margin: auto;
+  background: var(--crema);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--azul);
+  background-image: linear-gradient(135deg, #0a2540 0%, #1a3a5c 60%, #0d3060 100%);
+  padding: 50px 40px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 15% 50%, rgba(232,114,12,0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 30%, rgba(232,114,12,0.1) 0%, transparent 40%);
+}
+.header-ornament {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  position: relative;
+}
+.header h1 span { color: var(--naranja); }
+.header p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  position: relative;
+}
+.header-line {
+  width: 60px; height: 3px;
+  background: var(--naranja);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* ── ESTUDIANTE BAR ── */
+.estudiante-bar {
+  background: var(--naranja);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+/* ── SECCIONES ── */
+.seccion {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  transition: background 0.3s ease;
+}
+.seccion:nth-child(even) { flex-direction: row-reverse; background: var(--gris); }
+.seccion:hover { background: #fff7ef; }
+
+.texto {
+  flex: 1.4;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.numero-seccion {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 8px;
+}
+.texto h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  color: var(--azul);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.subtitulo-seccion {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+.divider { width: 40px; height: 2px; background: var(--naranja); margin-bottom: 16px; border-radius: 2px; }
+
+ul { list-style: none; padding: 0; }
+li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+}
+li:last-child { border-bottom: none; }
+li::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--naranja);
+  font-size: 0.75rem;
+  top: 8px;
+}
+li strong { color: var(--azul); }
+
+.formula-box {
+  background: var(--azul);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-top: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.formula-box span { color: var(--naranja); font-size: 1.2rem; font-weight: bold; }
+
+.imagen-contenedor {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 24px;
+  background: rgba(0,0,0,0.02);
+}
+.img-wrapper {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-wrapper:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 50px rgba(10,37,64,0.2);
+}
+.img-wrapper img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #ddd;
+}
+.img-caption {
+  background: var(--azul);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 6px 10px;
+  letter-spacing: 0.5px;
+}
+
+/* ── TABLA RESULTADOS ── */
+.tabla-resultados {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 0.88rem;
+}
+.tabla-resultados th {
+  background: var(--azul);
+  color: white;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+.tabla-resultados td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.tabla-resultados tr:nth-child(even) td { background: rgba(232,114,12,0.05); }
+.tabla-resultados .resaltar { color: var(--naranja); font-weight: 600; }
+
+/* ── TIMELINE ── */
+.timeline { margin-top: 14px; }
+.tl-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
+.tl-dot {
+  width: 12px; height: 12px; min-width: 12px;
+  border-radius: 50%; background: var(--naranja);
+  margin-top: 4px;
+  box-shadow: 0 0 0 3px rgba(232,114,12,0.2);
+}
+.tl-year { font-weight: 700; color: var(--azul); font-size: 0.85rem; min-width: 36px; }
+.tl-desc { font-size: 0.88rem; color: #444; line-height: 1.4; }
+
+/* ── LEYES CARDS ── */
+.leyes-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.ley-card {
+  background: white;
+  border-left: 4px solid var(--naranja);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.ley-card .ley-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--naranja); text-transform: uppercase; }
+.ley-card .ley-nombre { font-weight: 700; color: var(--azul); font-size: 0.95rem; }
+.ley-card .ley-desc { font-size: 0.83rem; color: #555; margin-top: 3px; }
+
+/* ── CHIPS ── */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.chip {
+  background: var(--azul);
+  color: white;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.chip.orange { background: var(--naranja); }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  padding: 28px 20px;
+  background: var(--azul);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+.footer strong { color: var(--naranja); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .seccion, .seccion:nth-child(even) { flex-direction: column; }
+  .texto { padding: 28px 24px; }
+  .imagen-contenedor { padding: 20px 24px 28px; }
+  .header h1 { font-size: 1.8rem; }
+  .leyes-grid { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="infografia-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-ornament">⚛</div>
+    <h1>Mecánica de <span>Galileo</span> y <span>Newton</span></h1>
+    <p>Física Mecánica · CUN 2026</p>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="estudiante-bar">
+    Infografía — Física y Mecánica Clásica
+  </div>
+
+  <div id="content"></div>
+
+  <div class="footer">
+    Fuentes: <strong>Galileo Galilei (1638)</strong> · <strong>Isaac Newton (1687)</strong> · <strong>Interstellar (2014)</strong>
+  </div>
+
+</div>
+
+<script>
+const placeholder = (label) =>
+  `https://via.placeholder.com/400x230/0a2540/ffffff?text=${encodeURIComponent(label)}`;
+
+const secciones = [
+
+  {
+    num: "Sección 01",
+    titulo: "Reseña Histórica",
+    sub: "Siglos XVI–XVII: el nacimiento de la mecánica moderna",
+    contenido: `
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1564</div><div class="tl-desc">Nace Galileo Galilei en Pisa, Italia. Estudia medicina y luego se dedica a las matemáticas y la física experimental.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1589</div><div class="tl-desc">Galileo realiza experimentos en la Torre de Pisa: demuestra que cuerpos de diferente masa caen al mismo tiempo (caída libre).</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1638</div><div class="tl-desc">Publica <em>Discorsi</em>, donde formaliza el MRUA y el movimiento en plano inclinado.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1643</div><div class="tl-desc">Nace Isaac Newton en Inglaterra, el mismo año en que muere Galileo. Estudia en Cambridge.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1687</div><div class="tl-desc">Newton publica los <em>Principia Mathematica</em>, las tres leyes del movimiento y la ley de gravitación universal.</div></div>
+      </div>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">Caída libre</span>
+        <span class="chip">MRUA</span>
+        <span class="chip orange">Gravitación universal</span>
+        <span class="chip">Mecánica clásica</span>
+      </div>`,
+    img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop",
+    caption: "Galileo Galilei (1564–1642)"
+  },
+
+  {
+    num: "Sección 02",
+    titulo: "Leyes de Newton",
+    sub: "Los tres principios que rigen el movimiento de los cuerpos",
+    contenido: `
+      <div class="leyes-grid">
+        <div class="ley-card">
+          <div class="ley-num">1ª Ley</div>
+          <div class="ley-nombre">Inercia</div>
+          <div class="ley-desc">Un cuerpo permanece en reposo o en movimiento uniforme a menos que una fuerza neta actúe sobre él. La inercia es la resistencia al cambio de estado.</div>
+        </div>
+        <div class="ley-card">
+          <div class="ley-num">2ª Ley</div>
+          <div class="ley-nombre">Fuerza y aceleración</div>
+          <div class="ley-desc">La aceleración de un cuerpo es directamente proporcional a la fuerza neta e inversamente proporcional a su masa: <strong>F = m · a</strong>. Unidad: Newton (N = kg·m/s²).</div>
+        </div>
+        <div class="ley-card">
+          <div class="ley-num">3ª Ley</div>
+          <div class="ley-nombre">Acción y reacción</div>
+          <div class="ley-desc">A cada acción le corresponde una reacción igual en magnitud y sentido opuesto. Las fuerzas siempre aparecen en pares sobre cuerpos distintos.</div>
+        </div>
+      </div>
+      <div class="formula-box" style="margin-top:14px"><span>F = m · a</span> &nbsp;|&nbsp; <span>g ≈ 9.8 m/s²</span></div>`,
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
+    caption: "Isaac Newton (1643–1727)"
+  },
+
+  {
+    num: "Sección 03",
+    titulo: "Experimento: Plano Inclinado",
+    sub: "Comprobación experimental del MRUA",
+    contenido: `
+      <ul>
+        <li><strong>Objetivo:</strong> verificar que la aceleración en un plano inclinado depende del ángulo θ según <em>a = g · sen(θ)</em>.</li>
+        <li><strong>Materiales:</strong> rampa de madera, esfera metálica, cronómetro, regla graduada y transportador.</li>
+        <li><strong>Ángulos usados:</strong> 15°, 30° y 60°, manteniendo la longitud del recorrido constante en 1 m.</li>
+        <li><strong>Procedimiento:</strong> se soltó la esfera desde el reposo en cada ángulo y se midió el tiempo de recorrido en tres repeticiones por ángulo.</li>
+        <li><strong>Fórmulas aplicadas:</strong> <em>v = d/t</em> (velocidad media) y <em>a = 2d/t²</em> (aceleración constante).</li>
+        <li><strong>Control de errores:</strong> se realizaron tres medidas por ángulo y se promedió para reducir el error de medición.</li>
+      </ul>
+      <div class="formula-box"><span>a = g · sen(θ)</span> &nbsp;→&nbsp; <span>d = ½ · a · t²</span></div>`,
+    img: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop",
+    caption: "Montaje experimental"
+  },
+
+  {
+    num: "Sección 04",
+    titulo: "Resultados Experimentales",
+    sub: "Datos obtenidos y análisis comparativo",
+    contenido: `
+      <table class="tabla-resultados">
+        <thead>
+          <tr><th>Ángulo (θ)</th><th>a teórica (m/s²)</th><th>Tiempo (s)</th><th>v media (m/s)</th><th>Error %</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15°</td><td>2.54</td><td>~0.89 s</td><td class="resaltar">0.50 m/s</td><td>~3%</td></tr>
+          <tr><td>30°</td><td>4.90</td><td>~0.64 s</td><td class="resaltar">0.77 m/s</td><td>~4%</td></tr>
+          <tr><td>60°</td><td>8.49</td><td>~0.49 s</td><td class="resaltar">2.00 m/s</td><td>~5%</td></tr>
+        </tbody>
+      </table>
+      <ul style="margin-top:14px">
+        <li><strong>Conclusión principal:</strong> al duplicar el ángulo, la aceleración y la velocidad aumentan de forma no lineal (relación seno).</li>
+        <li><strong>Fuentes de error:</strong> fricción de rodadura, imprecisión del cronómetro manual y desviación lateral de la esfera.</li>
+        <li><strong>Validez:</strong> los porcentajes de error menores al 5% confirman la confiabilidad del experimento.</li>
+      </ul>`,
+    img: "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=800&auto=format&fit=crop",
+    caption: "Gráfica velocidad vs. tiempo"
+  },
+
+  {
+    num: "Sección 05",
+    titulo: "Análisis y Conclusiones",
+    sub: "Verificación del MRUA y fuentes de incertidumbre",
+    contenido: `
+      <ul>
+        <li><strong>¿Se confirmó el MRUA?</strong> Sí. La velocidad aumentó de forma constante en cada ángulo, lo que evidencia aceleración uniforme, consistente con la 2ª Ley de Newton.</li>
+        <li><strong>Mayor ángulo → mayor aceleración:</strong> la componente gravitacional paralela al plano (<em>g·sen θ</em>) crece con el ángulo, reduciendo el tiempo de recorrido.</li>
+        <li><strong>Fricción:</strong> generó una fuerza opuesta al movimiento que redujo ligeramente la aceleración real respecto a la teórica.</li>
+        <li><strong>Repetibilidad:</strong> las tres repeticiones por ángulo mostraron variaciones inferiores al 3%, lo que valida la metodología.</li>
+        <li><strong>Relación con Galileo:</strong> los resultados reproducen los experimentos históricos del plano inclinado documentados en sus <em>Discorsi</em> (1638).</li>
+        <li><strong>Mejoras futuras:</strong> usar sensores de movimiento electrónicos para eliminar el error humano en la medición del tiempo.</li>
+      </ul>`,
+    img: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=800&auto=format&fit=crop",
+    caption: "Diagrama de fuerzas"
+  },
+
+  {
+    num: "Sección 06",
+    titulo: "Aplicaciones en la Vida Real",
+    sub: "La mecánica clásica en tecnología cotidiana e industrial",
+    contenido: `
+      <ul>
+        <li><strong>Vehículos y frenado:</strong> los sistemas de frenos ABS aplican la 2ª Ley para calcular la fuerza óptima de desaceleración sin bloquear las ruedas.</li>
+        <li><strong>Cohetes y propulsión:</strong> la 3ª Ley explica el despegue: los gases expulsados hacia abajo generan un empuje igual hacia arriba sobre el cohete.</li>
+        <li><strong>Trenes de alta velocidad:</strong> la inercia (1ª Ley) obliga a diseñar sistemas de arranque y frenado progresivo para el confort de los pasajeros.</li>
+        <li><strong>Ingeniería estructural:</strong> puentes y edificios se diseñan considerando fuerzas en equilibrio (3ª Ley) y cargas dinámicas.</li>
+        <li><strong>Deportes:</strong> biomecánica del salto, lanzamiento y golpes usa directamente F = m·a para optimizar el rendimiento atlético.</li>
+        <li><strong>Robótica industrial:</strong> los brazos robóticos calculan la fuerza necesaria (2ª Ley) para mover cargas a aceleraciones precisas.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">ABS</span><span class="chip orange">Cohetes</span><span class="chip">AVE</span><span class="chip">Biomecánica</span><span class="chip">Robótica</span>
+      </div>`,
+    img: "https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=800&auto=format&fit=crop",
+    caption: "Propulsión: 3ª Ley de Newton"
+  },
+
+  {
+    num: "Sección 07",
+    titulo: "Cultura: Interstellar (2014)",
+    sub: "La mecánica newtoniana y relativista en el cine científico",
+    contenido: `
+      <ul>
+        <li><strong>Gravedad y órbitas:</strong> la nave <em>Endurance</em> orbita planetas usando la ley de gravitación universal de Newton. Su trayectoria es calculada con las mismas ecuaciones del siglo XVII.</li>
+        <li><strong>Efecto Mannheim (dilatación del tiempo):</strong> en el planeta de Miller, 1 hora = 7 años en la Tierra, consecuencia de la intensa curvatura gravitacional predicha por Einstein (extensión de Newton).</li>
+        <li><strong>Propulsión de la nave:</strong> la 3ª Ley de Newton se aplica en los motores de combustión que generan empuje en el vacío expulsando masa a alta velocidad.</li>
+        <li><strong>Caída libre en el espacio:</strong> los astronautas en órbita experimentan ingravidez aparente, una forma de caída libre continua que Galileo describió conceptualmente.</li>
+        <li><strong>Precisión científica:</strong> el físico Kip Thorne (Premio Nobel) asesoró la película, asegurando que los efectos gravitacionales representados son matemáticamente correctos.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip orange">Kip Thorne</span><span class="chip">Gravedad</span><span class="chip">Órbitas</span><span class="chip">Dilatación temporal</span>
+      </div>`,
+    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop",
+    caption: "Interstellar (2014) — Christopher Nolan"
+  }
+
+];
+
+const container = document.getElementById('content');
+
+secciones.forEach((sec, i) => {
+  const div = document.createElement('div');
+  div.className = 'seccion';
+
+  div.innerHTML = `
+    <div class="texto">
+      <div class="numero-seccion">${sec.num}</div>
+      <h2>${sec.titulo}</h2>
+      <p class="subtitulo-seccion">${sec.sub}</p>
+      <div class="divider"></div>
+      ${sec.contenido}
+    </div>
+    <div class="imagen-contenedor">
+      <div class="img-wrapper">
+        <img src="${sec.img}" alt="${sec.titulo}"
+             onerror="this.src='${placeholder(sec.titulo)}'">
+        <div class="img-caption">${sec.caption}</div>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
